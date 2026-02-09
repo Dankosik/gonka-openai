@@ -3,7 +3,7 @@ import { GonkaOpenAI, gonkaFetch, getParticipantsWithProofFromPayload, resolveAn
 import * as dotenv from 'dotenv';
 
 dotenv.config();
-let defaultModel = 'Qwen/QwQ-32B';
+let defaultModel = 'Qwen/Qwen3-235B-A22B-Instruct-2507-FP8';
 
 // Optional allow-list: comma-separated gonka addresses.
 // Example: GONKA_ALLOWED_TRANSFER_AGENTS=gonka1...,gonka1...
