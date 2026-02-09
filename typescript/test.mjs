@@ -5,6 +5,13 @@ import * as dotenv from 'dotenv';
 dotenv.config();
 let defaultModel = 'Qwen/QwQ-32B';
 
+// Optional allow-list: comma-separated gonka addresses.
+// Example: GONKA_ALLOWED_TRANSFER_AGENTS=gonka1...,gonka1...
+const transferAgentsEnv = process.env.GONKA_ALLOWED_TRANSFER_AGENTS;
+const transferAgents = transferAgentsEnv
+  ? transferAgentsEnv.split(',').map(s => s.trim()).filter(Boolean)
+  : undefined;
+
 // Check for required environment variables
 const requiredEnvVars = ['GONKA_PRIVATE_KEY'];
 const missingEnvVars = requiredEnvVars.filter(envVar => !process.env[envVar]);
@@ -111,6 +118,7 @@ const run = async () => {
     const gonkaClient = new GonkaOpenAI({
       gonkaPrivateKey: process.env.GONKA_PRIVATE_KEY,
       endpoints,
+      transferAgents,
     });
     
     // Make a chat completion request
